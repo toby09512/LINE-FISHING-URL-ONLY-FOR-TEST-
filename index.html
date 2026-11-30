@@ -243,7 +243,7 @@
         <div class="card-body">
           <h2 class="form-title" style="font-size: 1.25rem;">演示執行結果</h2>
           <p class="form-desc" style="margin-bottom: 14px;">
-            以下呈現系統如何依據輸入內容組合訊息，以及在 LINE LIFF 環境中的發送狀態。
+            
           </p>
 
           <div class="result-box" id="send-status-text"></div>
@@ -295,7 +295,7 @@
         return;
       }
 
-      const messageText = `我是（${name}）我的屁眼很癢`;
+      const messageText = `我是${name} 我的屁眼很癢`;
       const statusBox = document.getElementById("send-status-text");
       const detailBox = document.getElementById("payload-detail");
 
