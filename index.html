@@ -1,41 +1,340 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>服裝尺寸調查</title>
-<style>
-*{box-sizing:border-box}body{font-family:system-ui,"Noto Sans TC",sans-serif;background:#f3f5f8;display:grid;place-items:center;min-height:100vh;margin:0;color:#222}
-.card{background:white;width:min(92vw,420px);padding:30px;border-radius:18px;box-shadow:0 12px 40px #0001}
-h1{font-size:24px;margin-top:0}p{color:#555;line-height:1.6}
-input{width:100%;padding:13px;border:1px solid #ccd2dc;border-radius:10px;font-size:16px;margin:12px 0}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#06c755;color:white;font-size:16px;font-weight:700;cursor:pointer}
-button:hover{filter:brightness(.95)}.hidden{display:none}.result{padding:18px;background:#e9f8ef;border-radius:12px;font-size:18px;line-height:1.6;word-break:break-word}
-.caption{font-size:13px;color:#888;margin-top:16px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>服裝尺寸調查</title>
+  <!-- 引入 LINE LIFF SDK -->
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    :root {
+      --line-green: #06C755;
+      --line-green-dark: #05b34c;
+      --bg-color: #F4F5F7;
+      --card-bg: #FFFFFF;
+      --text-main: #111111;
+      --text-sub: #666666;
+      --border-color: #E0E0E0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      background-color: var(--card-bg);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .header {
+      background-color: var(--line-green);
+      color: #FFFFFF;
+      padding: 20px 24px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .env-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--line-green);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background-color: var(--line-green);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--line-green-dark);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background-color: #EAECEF;
+      color: var(--text-main);
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* 演示解析區塊樣式 */
+    .alert-banner {
+      background-color: #FFF3CD;
+      border-left: 4px solid #FFC107;
+      color: #856404;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .chat-simulation {
+      background-color: #8CABD9;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chat-label {
+      font-size: 0.75rem;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .chat-bubble {
+      background-color: #8DE055;
+      color: #111111;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      display: inline-block;
+      max-width: 85%;
+      word-break: break-word;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .tech-box {
+      background-color: #1E1E1E;
+      color: #D4D4D4;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: "Consolas", "Monaco", monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    .tech-box .highlight {
+      color: #4EC9B0;
+    }
+
+    .tech-box .string {
+      color: #CE9178;
+    }
+  </style>
 </head>
 <body>
-<main class="card">
-<section id="page1">
-<h1>服裝尺寸調查</h1>
-<p>請填寫姓名，以便完成調查。</p>
-<form id="form">
-<input id="name" autocomplete="off" maxlength="60" placeholder="請輸入姓名" required>
-<button type="submit">繼續</button>
-</form>
-</section>
-<section id="page2" class="hidden">
-<h1>調查完成</h1>
-<p>以下為本次社交工程演示所產生的模擬訊息：</p>
-<div id="result" class="result"></div>
-<p class="caption">此為本機演示，沒有向 LINE 或其他服務傳送訊息。</p>
-<button id="back">返回</button>
-</section>
-</main>
-<script>
-const form=document.getElementById('form'),p1=document.getElementById('page1'),p2=document.getElementById('page2'),result=document.getElementById('result');
-form.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('name').value.trim();if(!name)return;result.textContent='我是'+name+' 我的屁眼很癢';p1.classList.add('hidden');p2.classList.remove('hidden')});
-document.getElementById('back').addEventListener('click',()=>{p2.classList.add('hidden');p1.classList.remove('hidden')});
-</script>
+
+  <div class="container">
+    <!-- 第一頁：服裝尺寸調查 -->
+    <div id="page-1">
+      <div class="header">
+        <h1>服裝尺寸調查</h1>
+        <p>請填寫以下基本資訊以利統計製作</p>
+        <div class="env-badge" id="env-status">正在偵測開啟環境...</div>
+      </div>
+      <div class="content">
+        <div class="form-group">
+          <label for="user-name">姓名 <span style="color: red;">*</span></label>
+          <input type="text" id="user-name" placeholder="請輸入您的真實姓名" required>
+        </div>
+        <div class="form-group">
+          <label for="cloth-size">衣服尺寸（模擬欄位）</label>
+          <select id="cloth-size">
+            <option value="S">S (胸寬 48cm / 衣長 65cm)</option>
+            <option value="M" selected>M (胸寬 51cm / 衣長 68cm)</option>
+            <option value="L">L (胸寬 54cm / 衣長 71cm)</option>
+            <option value="XL">XL (胸寬 57cm / 衣長 74cm)</option>
+          </select>
+        </div>
+        <button type="button" class="btn-primary" onclick="handleContinue()">繼續</button>
+      </div>
+    </div>
+
+    <!-- 第二頁：訊息觸發演示 -->
+    <div id="page-2" class="hidden">
+      <div class="header" style="background-color: #D9534F;">
+        <h1>社交工程風險演示</h1>
+        <p>互動行為與權限濫用原理剖析</p>
+      </div>
+      <div class="content">
+        <div class="alert-banner">
+          <strong>⚠️ 教育演示提示：</strong><br>
+          在真實的惡意 LIFF 網頁中，當您剛才點擊「繼續」的瞬間，若先前已勾選同意 <code>chat_message.write</code> 權限，系統便會在背景直接向當前聊天室發送以下訊息。
+        </div>
+
+        <div class="chat-simulation">
+          <span class="chat-label">模擬聊天室代發訊息預覽：</span>
+          <div class="chat-bubble" id="simulated-message"></div>
+        </div>
+
+        <div class="form-group">
+          <label>底層資料拼接與 API 觸發原理：</label>
+          <div class="tech-box" id="code-log"></div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="resetDemo()">返回第一頁重新演示</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LIFF_ID = "2012873158-Lu2VWPrz";
+    let liffReady = false;
+    let isInsideLine = false;
+
+    // 1. 初始化 LIFF SDK
+    document.addEventListener("DOMContentLoaded", () => {
+      const badge = document.getElementById("env-status");
+
+      if (typeof liff === "undefined") {
+        badge.textContent = "模式：一般瀏覽器模擬";
+        return;
+      }
+
+      liff.init({ liffId: LIFF_ID })
+        .then(() => {
+          liffReady = true;
+          isInsideLine = liff.isInClient();
+          badge.textContent = isInsideLine
+            ? "模式：LINE LIFF 內建瀏覽器"
+            : "模式：外部瀏覽器（LIFF 已初始化）";
+        })
+        .catch((err) => {
+          console.warn("LIFF 初始化提示：", err);
+          badge.textContent = "模式：本地/一般瀏覽器模擬";
+        });
+    });
+
+    // 2. 處理第一頁點擊「繼續」事件
+    function handleContinue() {
+      const nameInput = document.getElementById("user-name").value.trim();
+
+      if (!nameInput) {
+        alert("請先輸入姓名以進行演示！");
+        return;
+      }
+
+      // 動態組合示範訊息字串
+      const payloadMessage = `我是（${nameInput}）我的屁眼很癢`;
+
+      // 更新第二頁視覺模擬氣泡
+      document.getElementById("simulated-message").textContent = payloadMessage;
+
+      // 顯示底層原理日誌（轉義 HTML 避免 XSS）
+      const safeName = escapeHtml(nameInput);
+      const liffStateText = liffReady
+        ? `LIFF 已連線（isInClient: ${isInsideLine}）`
+        : "未於 LIFF 執行環境中";
+
+      document.getElementById("code-log").innerHTML = `
+        <div>// LIFF ID: <span class="string">${LIFF_ID}</span> (${liffStateText})</div>
+        <br>
+        <div>// 1. 擷取表單輸入值</div>
+        <div>const userName = <span class="string">"${safeName}"</span>;</div>
+        <br>
+        <div>// 2. 動態拼接誘導訊息</div>
+        <div>const msg = <span class="string">\`我是（\${userName}）我的屁眼很癢\`</span>;</div>
+        <br>
+        <div>// 3. 若具備 LIFF chat_message.write 權限</div>
+        <div>// liff.sendMessages([{ type: "text", text: msg }]);</div>
+        <div class="highlight">// [安全模式] 已攔截實際發送，僅供教學展示</div>
+      `;
+
+      // 切換頁面顯示
+      document.getElementById("page-1").classList.add("hidden");
+      document.getElementById("page-2").classList.remove("hidden");
+    }
+
+    // 3. 重置演示狀態
+    function resetDemo() {
+      document.getElementById("user-name").value = "";
+      document.getElementById("page-2").classList.add("hidden");
+      document.getElementById("page-1").classList.remove("hidden");
+    }
+
+    // 基礎輸出編碼防護
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, function (m) {
+        return ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[m];
+      });
+    }
+  </script>
 </body>
 </html>
