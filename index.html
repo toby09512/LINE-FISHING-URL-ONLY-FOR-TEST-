@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>服裝尺寸調查</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,"Noto Sans TC",sans-serif;background:#f3f5f8;display:grid;place-items:center;min-height:100vh;margin:0;color:#222}
+.card{background:white;width:min(92vw,420px);padding:30px;border-radius:18px;box-shadow:0 12px 40px #0001}
+h1{font-size:24px;margin-top:0}p{color:#555;line-height:1.6}
+input{width:100%;padding:13px;border:1px solid #ccd2dc;border-radius:10px;font-size:16px;margin:12px 0}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#06c755;color:white;font-size:16px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(.95)}.hidden{display:none}.result{padding:18px;background:#e9f8ef;border-radius:12px;font-size:18px;line-height:1.6;word-break:break-word}
+.caption{font-size:13px;color:#888;margin-top:16px}
+</style>
+</head>
+<body>
+<main class="card">
+<section id="page1">
+<h1>服裝尺寸調查</h1>
+<p>請填寫姓名，以便完成調查。</p>
+<form id="form">
+<input id="name" autocomplete="off" maxlength="60" placeholder="請輸入姓名" required>
+<button type="submit">繼續</button>
+</form>
+</section>
+<section id="page2" class="hidden">
+<h1>調查完成</h1>
+<p>以下為本次社交工程演示所產生的模擬訊息：</p>
+<div id="result" class="result"></div>
+<p class="caption">此為本機演示，沒有向 LINE 或其他服務傳送訊息。</p>
+<button id="back">返回</button>
+</section>
+</main>
+<script>
+const form=document.getElementById('form'),p1=document.getElementById('page1'),p2=document.getElementById('page2'),result=document.getElementById('result');
+form.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('name').value.trim();if(!name)return;result.textContent='我是'+name+' 我的屁眼很癢';p1.classList.add('hidden');p2.classList.remove('hidden')});
+document.getElementById('back').addEventListener('click',()=>{p2.classList.add('hidden');p1.classList.remove('hidden')});
+</script>
+</body>
+</html>
