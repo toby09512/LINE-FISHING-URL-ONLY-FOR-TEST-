@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- [頁面文字對應] 瀏覽器分頁標籤文字 -->
   <title>全大隊服裝尺寸調查</title>
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
@@ -15,9 +16,6 @@
       --text-main: #202124;
       --text-sub: #5F6368;
       --border: #DADCE0;
-      --warn-bg: #FEF7E0;
-      --warn-border: #F9AB00;
-      --warn-text: #7A4F01;
     }
 
     * {
@@ -73,17 +71,6 @@
       font-size: 0.92rem;
       color: var(--text-sub);
       line-height: 1.6;
-    }
-
-    .edu-notice {
-      margin-top: 14px;
-      padding: 12px 14px;
-      background-color: var(--warn-bg);
-      border-left: 4px solid var(--warn-border);
-      border-radius: 4px;
-      color: var(--warn-text);
-      font-size: 0.84rem;
-      line-height: 1.55;
     }
 
     .status-pill {
@@ -204,21 +191,24 @@
       <div class="card" style="margin-bottom: 14px;">
         <div class="top-bar"></div>
         <div class="card-body">
-          <h1 class="form-title">全服裝尺寸調查</h1>
+          <!-- [頁面文字對應] 第一頁大標題 -->
+          <h1 class="form-title">全大隊服裝尺寸調查</h1>
+          <!-- [頁面文字對應] 第一頁大標題下方的說明文字 -->
           <p class="form-desc">
-            請填寫您的姓名後點擊「繼續」。
+            請填寫您的姓名後點擊「繼續」，後續填寫中請確保資料正確，違者扣點。
           </p>
-          <div class="edu-notice">
-          </div>
-          <div class="status-pill" id="liff-status"></div>
+          <!-- [頁面文字對應] 狀態膠囊初始文字（初始化後會由下方 JS 更新） -->
+          <div class="status-pill" id="liff-status">正在搜尋繁歷冊資料...</div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-body">
+          <!-- [頁面文字對應] 輸入框上方題目標籤（「姓名」＋紅色星號） -->
           <label for="name-input" class="question-label">
             姓名<span class="required">*</span>
           </label>
+          <!-- [頁面文字對應] placeholder 為輸入框尚未填字時的提示文字 -->
           <input
             type="text"
             id="name-input"
@@ -227,7 +217,9 @@
             autocomplete="off"
           />
           <div class="actions" style="margin-top: 22px;">
-            <span style="font-size: 0.8rem; color: var(--text-sub);"></span>
+            <!-- [頁面文字對應] 提交按鈕左側的輔助提示字 -->
+            <span style="font-size: 0.8rem; color: var(--text-sub);">務必不要有錯別字，繁歷冊資料不符會扣點</span>
+            <!-- [頁面文字對應] 送出按鈕文字 -->
             <button type="button" id="continue-btn" class="btn-submit" onclick="handleSubmit()">
               繼續
             </button>
@@ -241,16 +233,21 @@
       <div class="card">
         <div class="top-bar"></div>
         <div class="card-body">
-          <h2 class="form-title" style="font-size: 1.25rem;">演示執行結果</h2>
+          <!-- [頁面文字對應] 第二頁結果畫面標題 -->
+          <h2 class="form-title" style="font-size: 1.25rem;">執行結果</h2>
+          <!-- [頁面文字對應] 第二頁結果畫面說明文字 -->
           <p class="form-desc" style="margin-bottom: 14px;">
-            
+            以下呈現系統如何依據輸入內容組合訊息，以及在 LINE LIFF 環境中的發送狀態。
           </p>
 
+          <!-- [頁面文字對應] 顯示發送或預覽狀態（由 handleSubmit 動態填入） -->
           <div class="result-box" id="send-status-text"></div>
 
+          <!-- [頁面文字對應] 深色區塊，顯示輸入姓名、組合訊息、LIFF ID 三行內容 -->
           <div class="code-preview" id="payload-detail"></div>
 
           <div class="actions" style="margin-top: 18px;">
+            <!-- [頁面文字對應] 回到第一頁的按鈕文字 -->
             <button type="button" class="btn-reset" onclick="resetForm()">返回重新測試</button>
           </div>
         </div>
@@ -266,7 +263,8 @@
       const statusEl = document.getElementById("liff-status");
 
       if (typeof liff === "undefined") {
-        statusEl.textContent = "請全大隊於 12/3 1800前填寫完畢";
+        // [頁面文字對應] 未載入 LIFF SDK 時顯示在狀態膠囊的文字
+        statusEl.textContent = "目前環境：一般瀏覽器（未載入 LIFF SDK）";
         return;
       }
 
@@ -274,12 +272,15 @@
         await liff.init({ liffId: LIFF_ID });
         isLiffInitialized = true;
         if (liff.isInClient()) {
+          // [頁面文字對應] 於 LINE 內建瀏覽器開啟時顯示在狀態膠囊的文字
           statusEl.textContent = "目前環境：LINE 內建瀏覽器（已連線 LIFF）";
         } else {
+          // [頁面文字對應] 於外部瀏覽器開啟時顯示在狀態膠囊的文字
           statusEl.textContent = "目前環境：外部瀏覽器（建議於 LINE 聊天室開啟以測試傳送訊息）";
         }
       } catch (err) {
         console.error("LIFF init error:", err);
+        // [頁面文字對應] liff.init 失敗時顯示在狀態膠囊的文字
         statusEl.textContent = "LIFF 初始化失敗，請確認 Endpoint URL 與 LIFF ID 設定";
       }
     });
@@ -290,12 +291,14 @@
       const name = nameInput.value.trim();
 
       if (!name) {
+        // [頁面文字對應] 未輸入姓名時的彈跳警告文字
         alert("請先輸入姓名！");
         nameInput.focus();
         return;
       }
 
-      const messageText = `我是${name} 我的屁眼很癢`;
+      // [頁面文字對應] 組合出的聊天室文字訊息內容
+      const messageText = `全大隊服裝尺寸調查 — 填寫人：${name}`;
       const statusBox = document.getElementById("send-status-text");
       const detailBox = document.getElementById("payload-detail");
 
@@ -311,16 +314,20 @@
               text: messageText
             }
           ]);
+          // [頁面文字對應] 成功呼叫 sendMessages 後顯示在結果框的文字
           deliverySummary = "<strong>狀態：</strong>已透過 <code>liff.sendMessages()</code> 呼叫發送至目前聊天室（請確認聊天室訊息）。";
         } catch (err) {
           console.error("Send message failed:", err);
+          // [頁面文字對應] sendMessages 發生錯誤時顯示在結果框的文字
           deliverySummary = `<strong>狀態：</strong>訊息發送未完成（可能尚未在 LINE Developers 後台勾選 <code>chat_message.write</code> 權限或未同意授權）。原因：${escapeHtml(err.message || String(err))}`;
         }
       } else {
+        // [頁面文字對應] 非 LINE 內建瀏覽器環境時顯示在結果框的文字
         deliverySummary = "<strong>狀態：</strong>目前非在 LINE 聊天室 LIFF 環境中開啟，已於前端完成訊息組合預覽（未實際送出至聊天室）。";
       }
 
       statusBox.innerHTML = deliverySummary;
+      // [頁面文字對應] 深色區塊內的三行明細標籤與內容
       detailBox.textContent =
         `輸入姓名：${name}\n` +
         `組合訊息：${messageText}\n` +
