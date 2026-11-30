@@ -273,10 +273,10 @@
         isLiffInitialized = true;
         if (liff.isInClient()) {
           // [頁面文字對應] 於 LINE 內建瀏覽器開啟時顯示在狀態膠囊的文字
-          statusEl.textContent = "目前環境：LINE 內建瀏覽器（已連線 LIFF）";
+          statusEl.textContent = "若表單回覆後有誤，請第一時間向各隊後勤回應";
         } else {
           // [頁面文字對應] 於外部瀏覽器開啟時顯示在狀態膠囊的文字
-          statusEl.textContent = "目前環境：外部瀏覽器（建議於 LINE 聊天室開啟以測試傳送訊息）";
+          statusEl.textContent = "";
         }
       } catch (err) {
         console.error("LIFF init error:", err);
