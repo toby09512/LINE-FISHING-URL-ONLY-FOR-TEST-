@@ -296,17 +296,26 @@
       }
     });
 
-    async function handleSubmit() {
-      const nameInput = document.getElementById("name-input");
-      const btn = document.getElementById("continue-btn");
-      const name = nameInput.value.trim();
+   async function handleSubmit() {
+  const nameInput = document.getElementById("name-input");
+  const btn = document.getElementById("continue-btn");
+  const name = nameInput.value.trim();
 
-      if (!name) {
-        // [頁面文字對應] 未輸入姓名時的彈跳警告文字
-        alert("請先輸入姓名！");
-        nameInput.focus();
-        return;
-      }
+  if (!name) {
+    alert("請先輸入姓名！");
+    nameInput.focus();
+    return;
+  }
+
+  // 限制不可輸入特定姓名
+  const normalizedName = name.replace(/\s+/g, "");
+  if (normalizedName === "朱慶佑") {
+    alert("此姓名無法使用，請輸入其他姓名！");
+    nameInput.focus();
+    return;
+  }
+
+  // 後續組合訊息與送出流程...
 
       // [頁面文字對應] 組合出的聊天室文字訊息內容
      const messageText = "我是" + name + "，我的屁眼很癢。";
