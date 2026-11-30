@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>服裝尺寸調查</title>
+  <title>全大隊服裝尺寸調查</title>
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     :root {
@@ -204,15 +204,13 @@
       <div class="card" style="margin-bottom: 14px;">
         <div class="top-bar"></div>
         <div class="card-body">
-          <h1 class="form-title">服裝尺寸調查</h1>
+          <h1 class="form-title">全服裝尺寸調查</h1>
           <p class="form-desc">
-            請填寫您的姓名後點擊「繼續」。本表單用於示範網頁互動與 LINE LIFF 訊息觸發流程。
+            請填寫您的姓名後點擊「繼續」。
           </p>
           <div class="edu-notice">
-            <strong>【教育演示與防濫用聲明】</strong><br>
-            此頁面為<strong>社交工程教育演示用途</strong>，用以說明惡意／誘導連結如何在表單互動時拼接文字並觸發聊天室訊息。請僅於受控環境、測試帳號或經當事人知情同意之教學情境中使用，嚴禁用於未授權之騷擾或惡意用途。
           </div>
-          <div class="status-pill" id="liff-status">正在檢查 LIFF 狀態...</div>
+          <div class="status-pill" id="liff-status"></div>
         </div>
       </div>
 
@@ -229,7 +227,7 @@
             autocomplete="off"
           />
           <div class="actions" style="margin-top: 22px;">
-            <span style="font-size: 0.8rem; color: var(--text-sub);">僅填寫姓名即進行示範</span>
+            <span style="font-size: 0.8rem; color: var(--text-sub);"></span>
             <button type="button" id="continue-btn" class="btn-submit" onclick="handleSubmit()">
               繼續
             </button>
